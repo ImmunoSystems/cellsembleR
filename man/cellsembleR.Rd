@@ -32,11 +32,11 @@ and examples.
 }
 }
 \author{
-\strong{Maintainer}: Luiz Fernando Cardoso Garcia \email{luiz.cardoso@ufpr.br} (\href{https://orcid.org/0000-0002-9616-0927}{ORCID})
+\strong{Maintainer}: Luiz Fernando Cardoso Garcia \email{fgtc@outlook.com} (\href{https://orcid.org/0000-0002-9616-0927}{ORCID})
 
 Authors:
 \itemize{
-  \item Luiz Fernando Cardoso Garcia \email{luiz.cardoso@ufpr.br} (\href{https://orcid.org/0000-0002-9616-0927}{ORCID})
+  \item Luiz Fernando Cardoso Garcia \email{fgtc@outlook.com} (\href{https://orcid.org/0000-0002-9616-0927}{ORCID})
 }
 
 }

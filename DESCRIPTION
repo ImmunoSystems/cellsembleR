@@ -3,7 +3,7 @@ Title: A Framework for Signature-Based Cellular and Biological Program Profiling
 Version: 0.2.2
 Authors@R:
     person("Luiz Fernando", "Cardoso Garcia",
-           email = "luiz.cardoso@ufpr.br",
+           email = "fgtc@outlook.com",
            role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-9616-0927"))
 Description: 
@@ -41,5 +41,5 @@ Suggests:
     xCell
 Depends: R (>= 4.1.0)
 NeedsCompilation: no
-Maintainer: Luiz Garcia <luiz.cardoso@ufpr.br>
+Maintainer: Luiz Garcia <fgtc@outlook.com>
 Config/roxygen2/version: 8.1.2

@@ -14,6 +14,6 @@
     version_text, " loaded successfully!\n",
     "--------------------------------------------------\n",
     "A package for streamlined cells signatures analysis.\n",
-    "GitHub: https://github.com/Luiz-Garcia-R/cellsembleR\n"
+    "GitHub: https://github.com/ImmunoSystems/cellsembleR\n"
   )
 }

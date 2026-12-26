@@ -6,7 +6,6 @@ type: software
 authors:
   - family-names: Cardoso Garcia
     given-names: Luiz Fernando
-    affiliation: Universidade Federal do Paraná
     orcid: "https://orcid.org/0000-0002-9616-0927"
 
 abstract: >
@@ -30,7 +29,7 @@ keywords:
 version: "0.2.2"
 date-released: "2026-07-10"
 
-repository-code: "https://github.com/Luiz-Garcia-R/cellsembleR"
-url: "https://github.com/Luiz-Garcia-R/cellsembleR"
+repository-code: "https://github.com/ImmunoSystems/cellsembleR"
+url: "https://github.com/ImmunoSystems/cellsembleR"
 
 license: "MIT"

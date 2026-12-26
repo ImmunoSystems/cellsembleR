@@ -9,5 +9,5 @@ bibentry(
   ),
   year = "2026",
   note = "R package version 0.2.2",
-  url = "https://github.com/Luiz-Garcia-R/cellsembleR"
+  url = "https://github.com/ImmunoSystems/cellsembleR"
 )

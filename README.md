@@ -31,7 +31,7 @@ You can install the development version directly from GitHub:
 install.packages("remotes")
 
 # Install cellsembleR from GitHub
-remotes::install_github("Luiz-Garcia-R/cellsembleR")
+remotes::install_github("ImmunoSystems/cellsembleR")
 ```
 
 ## Concept Overview

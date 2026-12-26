@@ -187,6 +187,7 @@ if (add_ellipse) {
       geom = "polygon",
       alpha = 0.15,
       level = ellipse_level,
+      fill = .data$Group,
       color = NA
     )
 
@@ -203,67 +204,85 @@ if (add_ellipse) {
 # 7. PCA
 # =============================================================================
 
-if (verbose) {
-  message("[cellsemble_dimred] Running PCA...")
-}
+pca_res <- NULL
+var_explained <- NULL
+df_pca <- NULL
+p_pca <- NULL
 
-pca_res <- stats::prcomp(
-  mat,
-  center = TRUE,
-  scale. = FALSE
-)
+if (method == "pca") {
 
-var_explained <- (
-  pca_res$sdev^2 /
-    sum(pca_res$sdev^2)
-)
+  if (verbose) {
+    message("[cellsemble_dimred] Running PCA...")
+  }
 
-df_pca <- data.frame(
-  Dim1 = pca_res$x[, 1],
-  Dim2 = pca_res$x[, 2],
-  Group = groups,
-  Sample = samples
-)
-
-p_pca <- ggplot2::ggplot(
-  df_pca,
-  ggplot2::aes(
-    x = .data$Dim1,
-    y = .data$Dim2,
-    color = .data$Group
+  pca_res <- stats::prcomp(
+    mat,
+    center = TRUE,
+    scale. = FALSE
   )
-) +
 
-  ellipse_layer +
+  var_explained <- (
+    pca_res$sdev^2 /
+      sum(pca_res$sdev^2)
+  )
 
-  ggplot2::geom_point(
-    size = point_size,
-    alpha = transparency
-  ) +
+  df_pca <- data.frame(
+    Dim1 = pca_res$x[, 1],
+    Dim2 = pca_res$x[, 2],
+    Group = groups,
+    Sample = samples
+  )
 
-  ggplot2::scale_fill_discrete() +
-
-  ggplot2::theme_minimal(
-    base_size = 12
-  ) +
-
-  ggplot2::labs(
-    title = "Cellsemble PCA",
-    x = paste0(
-      "PC1 (",
-      round(100 * var_explained[1], 1),
-      "%)"
-    ),
-    y = paste0(
-      "PC2 (",
-      round(100 * var_explained[2], 1),
-      "%)"
+  p_pca <- ggplot2::ggplot(
+    df_pca,
+    ggplot2::aes(
+      x = .data$Dim1,
+      y = .data$Dim2,
+      color = .data$Group,
+      fill = .data$Group
     )
-  )
+  ) +
 
+    ellipse_layer +
+
+    ggplot2::geom_point(
+      size = point_size,
+      alpha = transparency
+    ) +
+
+    ggplot2::scale_color_manual(
+      values = colors
+    ) +
+
+    ggplot2::scale_fill_manual(
+      values = colors
+    ) +
+
+    ggplot2::theme_minimal(
+      base_size = 12
+    ) +
+
+    ggplot2::labs(
+      title = "Cellsemble PCA",
+      x = paste0(
+        "PC1 (",
+        round(100 * var_explained[1], 1),
+        "%)"
+      ),
+      y = paste0(
+        "PC2 (",
+        round(100 * var_explained[2], 1),
+        "%)"
+      )
+    )
+
+# Point colors
 if (!is.null(colors)) {
+
   p_pca <- p_pca +
+    ggplot2::scale_color_manual(values = colors) +
     ggplot2::scale_fill_manual(values = colors)
+  }
 }
 
 # =============================================================================
@@ -318,7 +337,8 @@ if (method == "umap") {
     ggplot2::aes(
       x = .data$Dim1,
       y = .data$Dim2,
-      color = .data$Group
+      color = .data$Group,
+      fill = .data$Group
     )
   ) +
 
@@ -338,11 +358,14 @@ if (method == "umap") {
       x = "UMAP1",
       y = "UMAP2"
     )
-}
 
-if (!is.null(colors)) {
-  p_umap <- p_umap +
-    ggplot2::scale_fill_manual(values = colors)
+  # Points color
+  if (!is.null(colors)) {
+
+    p_umap <- p_umap +
+      ggplot2::scale_color_manual(values = colors) +
+      ggplot2::scale_fill_manual(values = colors)
+  }
 }
 
 # =============================================================================
